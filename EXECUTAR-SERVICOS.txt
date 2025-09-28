@@ -1,0 +1,61 @@
+🚗 SISTEMA DE MICROSERVIÇOS - CARROS
+=====================================
+
+INSTRUÇÕES PARA EXECUTAR OS SERVIÇOS:
+
+1. PRIMEIRO: Configurar o banco PostgreSQL
+   - Execute o arquivo: setup-database.sql
+   - Isso criará os bancos: productdb_dev e productdb_prod
+
+2. ABRIR 4 TERMINAIS SEPARADOS:
+
+   TERMINAL 1 - Config Service (porta 8888):
+   cd config-service
+   mvn spring-boot:run
+
+   TERMINAL 2 - Greeting Service (porta 8000):
+   cd greeting-service
+   mvn spring-boot:run
+
+   TERMINAL 3 - Currency Service (porta 8002):
+   cd currency-service
+   mvn spring-boot:run
+
+   TERMINAL 4 - Product Service (porta 8001):
+   cd product-service
+   mvn spring-boot:run
+
+3. ORDEM DE INICIALIZAÇÃO:
+   - SEMPRE inicie o Config Service PRIMEIRO
+   - Aguarde 10 segundos
+   - Depois inicie os outros serviços
+
+4. TESTAR OS SERVIÇOS:
+   - Config Service: http://localhost:8888
+   - Greeting Service: http://localhost:8000
+   - Currency Service: http://localhost:8002
+   - Product Service: http://localhost:8001
+
+5. EXEMPLOS DE TESTE:
+   - Ver marcas: http://localhost:8001/api/car-brands
+   - Ver carros: http://localhost:8001/api/cars
+   - Carros disponíveis: http://localhost:8001/api/cars/available
+   - Carros da Toyota: http://localhost:8001/api/cars/brand/1
+
+PRÉ-REQUISITOS:
+- Java 17+ instalado
+- Maven 3.6+ instalado
+- PostgreSQL 12+ instalado e rodando
+
+PROBLEMAS COMUNS:
+- Se der erro de porta em uso: Pare todos os serviços e tente novamente
+- Se der erro de banco: Verifique se o PostgreSQL está rodando
+- Se der erro de Maven: Verifique se o Maven está no PATH
+
+DADOS DE EXEMPLO INCLUÍDOS:
+✅ 8 marcas de carros (Toyota, BMW, Mercedes, etc.)
+✅ 10+ carros com dados completos
+✅ Relacionamentos entre marcas e carros
+✅ Endpoints para busca avançada
+
+🎯 O sistema está 100% funcional e pronto para uso!

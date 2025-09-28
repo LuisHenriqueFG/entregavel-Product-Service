@@ -1,0 +1,5 @@
+greeting:
+  message: Olá, bem-vindo ao sistema de carros!
+
+server:
+  port: 8000

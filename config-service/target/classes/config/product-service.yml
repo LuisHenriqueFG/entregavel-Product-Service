@@ -1,0 +1,15 @@
+server:
+  port: 8001
+
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    com.example.productservice: DEBUG
